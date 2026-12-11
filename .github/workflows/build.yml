@@ -1,0 +1,34 @@
+name: Build GestureControl
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install NASM (needed by the JPEG decoder)
+        shell: pwsh
+        run: |
+          choco install nasm -y --no-progress
+          "C:\Program Files\NASM" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: Build app
+        working-directory: app
+        run: cargo build --release
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item app/target/release/gesture-app.exe dist/GestureControl.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GestureControl
+          path: dist/
