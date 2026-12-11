@@ -1,0 +1,9 @@
+[package]
+name = "gesture-app"
+version = "0.2.0"
+edition = "2021"
+
+[dependencies]
+eframe = "0.29"
+nokhwa = { version = "0.10", features = ["input-native"] }
+windows-sys = { version = "0.59", features = ["Win32_UI_Input_KeyboardAndMouse"] }
